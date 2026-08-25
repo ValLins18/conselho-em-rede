@@ -9,6 +9,7 @@ export default defineConfig(async () => {
 
   return {
     plugins: [react(), sites(), cloudflare({ viteEnvironment: { name: 'server' } })],
+    base: "/conselho-em-rede/",
     build: {
       target: 'es2022',
     },
