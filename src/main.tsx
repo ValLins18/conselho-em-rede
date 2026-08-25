@@ -6,7 +6,7 @@ import './styles/site.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/conselho-em-rede/">
       <App />
     </BrowserRouter>
   </StrictMode>,
