@@ -117,25 +117,44 @@ O arquivo `VALIDACAO.md` fornece um checklist estruturado para essa revisão.
 
 O site não possui formulários, upload, usuários, cookies de rastreamento ou banco de dados. Não há campos para CPF, relatos, documentos, informações de saúde, endereços ou dados de crianças e adolescentes. Botões de contato só são ativados quando um endereço ou número foi configurado.
 
-## Publicação posterior
+## Publicação no GitHub Pages
 
-1. conclua o checklist de `VALIDACAO.md`;
-2. atualize todos os campos institucionais e links confirmados;
-3. execute `npm run lint` e `npm run build`;
-4. publique a pasta `dist/` em um serviço de hospedagem estática que ofereça redirecionamento de todas as rotas para `index.html`;
-5. configure domínio, HTTPS e política de atualização de conteúdo;
-6. teste todas as rotas, links telefônicos e a experiência em celular antes de divulgar.
+O projeto inclui o workflow `.github/workflows/deploy-pages.yml`. Todo envio para a branch `main` executa lint, build e publicação automática no GitHub Pages.
 
-O projeto inclui `public/_redirects` para provedores que reconhecem esse formato de fallback de SPA. Em outros provedores, configure manualmente o redirecionamento `/*` para `/index.html` com resposta 200.
+Para a primeira publicação:
+
+1. conclua o checklist de `VALIDACAO.md` e confirme os dados institucionais;
+2. no GitHub, abra **Settings → Pages**;
+3. em **Build and deployment → Source**, selecione **GitHub Actions**;
+4. envie os arquivos para a branch `main`;
+5. acompanhe o workflow **Publicar no GitHub Pages** na aba **Actions**.
+
+O caminho-base é calculado automaticamente a partir do nome do repositório. O build gera `dist/client/404.html`, que recupera rotas do React Router acessadas diretamente, como `/conselho-em-rede/direitos`.
+
+Para conferir localmente o mesmo caminho usado pelo repositório atual:
+
+```bash
+BASE_PATH=/conselho-em-rede/ npm run build
+```
+
+No PowerShell:
+
+```powershell
+$env:BASE_PATH='/conselho-em-rede/'
+npm run build
+```
+
 
 ## Estrutura de pastas
 
 ```text
 conselho-em-rede/
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml
 ├── .openai/
 │   └── hosting.json
 ├── public/
-│   ├── _redirects
 │   └── og.png
 ├── src/
 │   ├── components/
@@ -154,6 +173,8 @@ conselho-em-rede/
 │   ├── types/
 │   ├── App.tsx
 │   └── main.tsx
+├── scripts/
+│   └── create-pages-fallback.mjs
 ├── VALIDACAO.md
 ├── index.html
 ├── package.json

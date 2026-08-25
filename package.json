@@ -1,15 +1,15 @@
 {
   "name": "conselho-em-rede",
   "version": "1.0.0",
+  "homepage": "https://vallins18.github.io/conselho-em-rede/",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/create-pages-fallback.mjs",
     "preview": "vite preview",
-    "deploy": "gh-pages -d dist",
     "lint": "eslint ."
   },
   "dependencies": {

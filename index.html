@@ -6,8 +6,19 @@
     <meta name="theme-color" content="#075985" />
     <meta name="description" content="Informações educativas sobre o Conselho Tutelar e a garantia de direitos de crianças e adolescentes." />
     <meta name="robots" content="index, follow" />
-    <link rel="icon" type="image/png" href="/og.png" />
+    <link rel="icon" type="image/png" href="%BASE_URL%og.png" />
     <title>Conselho em Rede</title>
+    <script>
+      (() => {
+        const redirectKey = '__gh_path';
+        const params = new URLSearchParams(window.location.search);
+        const redirectedPath = params.get(redirectKey);
+        if (redirectedPath !== null) {
+          const base = '%BASE_URL%';
+          window.history.replaceState(null, '', `${base}${redirectedPath}`);
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -4,15 +4,16 @@ const description = 'Informações educativas sobre o Conselho Tutelar e a garan
 
 export function useSocialMeta() {
   useEffect(() => {
+    const socialImage = new URL(`${import.meta.env.BASE_URL}og.png`, window.location.origin).href;
     const values: Array<[string, string, string]> = [
       ['property', 'og:title', 'Conselho em Rede'],
       ['property', 'og:description', description],
       ['property', 'og:type', 'website'],
-      ['property', 'og:image', `${window.location.origin}/og.png`],
+      ['property', 'og:image', socialImage],
       ['name', 'twitter:card', 'summary_large_image'],
       ['name', 'twitter:title', 'Conselho em Rede'],
       ['name', 'twitter:description', description],
-      ['name', 'twitter:image', `${window.location.origin}/og.png`],
+      ['name', 'twitter:image', socialImage],
     ];
 
     values.forEach(([attribute, key, content]) => {

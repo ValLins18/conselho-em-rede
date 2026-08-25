@@ -6,10 +6,11 @@ export default defineConfig(async () => {
   process.env.WRANGLER_LOG_PATH ??= '.wrangler/logs';
   process.env.MINIFLARE_REGISTRY_PATH ??= '.wrangler/registry';
   const { cloudflare } = await import('@cloudflare/vite-plugin');
+  const base = process.env.BASE_PATH ?? '/';
 
   return {
     plugins: [react(), sites(), cloudflare({ viteEnvironment: { name: 'server' } })],
-    base: "/conselho-em-rede/",
+    base,
     build: {
       target: 'es2022',
     },
